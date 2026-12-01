@@ -1,0 +1,17 @@
+flowchart TD
+    A["Admin buka /admin"] --> B["GET /api/auth/me + role guard"]
+    B --> C{"role admin?"}
+    C -- Tidak --> D["Redirect /403"]
+    C -- Ya --> E["GET /api/admin/overview"]
+    E --> F{"Pilihan admin"}
+    F -- Produk --> G["POST/PATCH/DELETE /api/admin/products"]
+    F -- Varian --> H["PATCH /api/admin/variants/:id"]
+    F -- Kategori --> I["POST/PATCH/DELETE /api/admin/categories"]
+    F -- Pesanan --> J["GET /api/admin/orders + detail"]
+    G --> K["Pydantic + slug unik + transaksi DB"]
+    H --> L["Validasi stok akhir >= 0"]
+    I --> K
+    J --> M["PATCH status atau konfirmasi payment"]
+    K --> N["Invalidate query + toast sukses"]
+    L --> N
+    M --> N

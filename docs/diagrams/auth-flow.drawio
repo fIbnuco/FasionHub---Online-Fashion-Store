@@ -1,0 +1,38 @@
+<mxfile host="app.diagrams.net" modified="2026-11-26T00:00:00.000Z" agent="FashionHub" version="24.7.17">
+  <diagram id="auth-flow" name="Alur Autentikasi">
+    <mxGraphModel dx="1200" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a1" value="Klik Login / Register" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F4;strokeColor=#1C1917;" vertex="1" parent="1"><mxGeometry x="80" y="60" width="180" height="60" as="geometry" /></mxCell>
+        <mxCell id="a2" value="Form email + password" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9EDEF;strokeColor=#9F3547;" vertex="1" parent="1"><mxGeometry x="80" y="160" width="180" height="60" as="geometry" /></mxCell>
+        <mxCell id="a3" value="Validasi frontend" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;" vertex="1" parent="1"><mxGeometry x="70" y="260" width="200" height="110" as="geometry" /></mxCell>
+        <mxCell id="a4" value="Inline error" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;" vertex="1" parent="1"><mxGeometry x="340" y="285" width="160" height="60" as="geometry" /></mxCell>
+        <mxCell id="a5" value="Pydantic validasi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="80" y="420" width="180" height="60" as="geometry" /></mxCell>
+        <mxCell id="a6" value="Register?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;" vertex="1" parent="1"><mxGeometry x="70" y="520" width="200" height="110" as="geometry" /></mxCell>
+        <mxCell id="a7" value="Cek email unik" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="350" y="545" width="180" height="60" as="geometry" /></mxCell>
+        <mxCell id="a8" value="verify_password + is_active" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="350" y="650" width="180" height="60" as="geometry" /></mxCell>
+        <mxCell id="a9" value="Session user_id + role" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="80" y="700" width="200" height="60" as="geometry" /></mxCell>
+        <mxCell id="a10" value="CSRF token + cookie fh_csrf" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="80" y="810" width="220" height="60" as="geometry" /></mxCell>
+        <mxCell id="a11" value="Role?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;" vertex="1" parent="1"><mxGeometry x="100" y="920" width="180" height="110" as="geometry" /></mxCell>
+        <mxCell id="a12" value="Customer: katalog, cart, orders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9EDEF;strokeColor=#9F3547;" vertex="1" parent="1"><mxGeometry x="-90" y="1100" width="230" height="60" as="geometry" /></mxCell>
+        <mxCell id="a13" value="Admin: /admin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9EDEF;strokeColor=#9F3547;" vertex="1" parent="1"><mxGeometry x="250" y="1100" width="180" height="60" as="geometry" /></mxCell>
+        <mxCell id="a14" value="403 FORBIDDEN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;" vertex="1" parent="1"><mxGeometry x="480" y="1100" width="180" height="60" as="geometry" /></mxCell>
+        <mxCell id="ae1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a1" target="a2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a2" target="a3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae3" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a3" target="a4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae4" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a3" target="a5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a5" target="a6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae6" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a6" target="a7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae7" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a6" target="a8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a7" target="a9"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a8" target="a9"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a9" target="a10"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a10" target="a11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae12" value="customer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a11" target="a12"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae13" value="admin" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="a11" target="a13"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ae14" value="coba /admin" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;dashed=1;" edge="1" parent="1" source="a12" target="a14"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

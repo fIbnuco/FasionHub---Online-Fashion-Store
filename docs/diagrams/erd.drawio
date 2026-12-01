@@ -1,0 +1,31 @@
+<mxfile host="app.diagrams.net" modified="2026-11-26T00:00:00.000Z" agent="FashionHub" version="24.7.17">
+  <diagram id="erd" name="ERD">
+    <mxGraphModel dx="1400" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="users" value="USERS&#10;id PK, email UK&#10;password_hash, full_name&#10;role, is_active" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9EDEF;strokeColor=#9F3547;" vertex="1" parent="1"><mxGeometry x="40" y="60" width="220" height="100" as="geometry" /></mxCell>
+        <mxCell id="addresses" value="ADDRESSES&#10;id PK, user_id FK&#10;label, phone, city&#10;is_default" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9EDEF;strokeColor=#9F3547;" vertex="1" parent="1"><mxGeometry x="340" y="40" width="220" height="100" as="geometry" /></mxCell>
+        <mxCell id="cart" value="CART_ITEMS&#10;id PK, user_id FK&#10;variant_id FK, quantity" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9EDEF;strokeColor=#9F3547;" vertex="1" parent="1"><mxGeometry x="340" y="180" width="220" height="90" as="geometry" /></mxCell>
+        <mxCell id="orders" value="ORDERS&#10;id PK, order_number UK&#10;user_id FK, status, total_amount&#10;payment_method, placed_at" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9EDEF;strokeColor=#9F3547;" vertex="1" parent="1"><mxGeometry x="340" y="320" width="240" height="110" as="geometry" /></mxCell>
+        <mxCell id="payments" value="PAYMENTS&#10;id PK, order_id FK UK&#10;amount, status, paid_at&#10;confirmed_by FK" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9EDEF;strokeColor=#9F3547;" vertex="1" parent="1"><mxGeometry x="660" y="330" width="220" height="110" as="geometry" /></mxCell>
+        <mxCell id="items" value="ORDER_ITEMS&#10;id PK, order_id FK&#10;variant_id FK, unit_price&#10;quantity, line_total" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F9EDEF;strokeColor=#9F3547;" vertex="1" parent="1"><mxGeometry x="660" y="480" width="220" height="110" as="geometry" /></mxCell>
+        <mxCell id="categories" value="CATEGORIES&#10;id PK, name UK, slug UK&#10;is_active" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4338CA;" vertex="1" parent="1"><mxGeometry x="40" y="470" width="220" height="90" as="geometry" /></mxCell>
+        <mxCell id="products" value="PRODUCTS&#10;id PK, category_id FK&#10;name, slug UK, gender&#10;base_price, discount_percent" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4338CA;" vertex="1" parent="1"><mxGeometry x="340" y="470" width="240" height="110" as="geometry" /></mxCell>
+        <mxCell id="variants" value="PRODUCT_VARIANTS&#10;id PK, product_id FK&#10;sku UK, size, color&#10;stock, price_override" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4338CA;" vertex="1" parent="1"><mxGeometry x="960" y="470" width="240" height="110" as="geometry" /></mxCell>
+        <mxCell id="images" value="PRODUCT_IMAGES&#10;id PK, product_id FK&#10;url, sort_order" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4338CA;" vertex="1" parent="1"><mxGeometry x="960" y="630" width="240" height="90" as="geometry" /></mxCell>
+        <mxCell id="r1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=ERone;startArrow=ERmany;" edge="1" parent="1" source="users" target="addresses"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=ERone;startArrow=ERmany;" edge="1" parent="1" source="users" target="cart"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=ERone;startArrow=ERmany;" edge="1" parent="1" source="users" target="orders"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=ERone;startArrow=ERone;" edge="1" parent="1" source="orders" target="payments"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=ERone;startArrow=ERmany;" edge="1" parent="1" source="orders" target="items"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=ERone;startArrow=ERmany;" edge="1" parent="1" source="categories" target="products"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=ERone;startArrow=ERmany;" edge="1" parent="1" source="products" target="variants"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=ERone;startArrow=ERmany;" edge="1" parent="1" source="products" target="images"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=ERone;startArrow=ERmany;" edge="1" parent="1" source="variants" target="cart"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=ERone;startArrow=ERmany;" edge="1" parent="1" source="variants" target="items"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="r11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=ERone;startArrow=ERmany;dashed=1;" edge="1" parent="1" source="users" target="payments"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

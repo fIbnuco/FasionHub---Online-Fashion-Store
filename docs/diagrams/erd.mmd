@@ -1,0 +1,122 @@
+erDiagram
+    USERS ||--o{ ADDRESSES : has
+    USERS ||--o{ CART_ITEMS : owns
+    USERS ||--o{ ORDERS : places
+    USERS ||--o{ PAYMENTS : confirms
+    CATEGORIES ||--o{ PRODUCTS : contains
+    PRODUCTS ||--o{ PRODUCT_VARIANTS : has
+    PRODUCTS ||--o{ PRODUCT_IMAGES : has
+    PRODUCT_VARIANTS ||--o{ CART_ITEMS : stored_in
+    PRODUCT_VARIANTS ||--o{ ORDER_ITEMS : purchased_as
+    ORDERS ||--o{ ORDER_ITEMS : includes
+    ORDERS ||--|| PAYMENTS : settled_by
+
+    USERS {
+        int id PK
+        string email UK
+        string password_hash
+        string full_name
+        string role
+        boolean is_active
+        datetime created_at
+        datetime updated_at
+    }
+    ADDRESSES {
+        int id PK
+        int user_id FK
+        string label
+        string recipient_name
+        string phone
+        string province
+        string city
+        string district
+        string postal_code
+        string detail
+        boolean is_default
+    }
+    CATEGORIES {
+        int id PK
+        string name UK
+        string slug UK
+        string description
+        string image_url
+        boolean is_active
+    }
+    PRODUCTS {
+        int id PK
+        int category_id FK
+        string name
+        string slug UK
+        string description
+        string material
+        string care_instructions
+        string gender
+        int base_price
+        int discount_percent
+        boolean is_featured
+        boolean is_active
+    }
+    PRODUCT_VARIANTS {
+        int id PK
+        int product_id FK
+        string sku UK
+        string size
+        string color
+        string color_hex
+        int stock
+        int price_override
+        boolean is_active
+    }
+    PRODUCT_IMAGES {
+        int id PK
+        int product_id FK
+        string url
+        string alt_text
+        int sort_order
+    }
+    CART_ITEMS {
+        int id PK
+        int user_id FK
+        int variant_id FK
+        int quantity
+    }
+    ORDERS {
+        int id PK
+        string order_number UK
+        int user_id FK
+        string status
+        int subtotal
+        int discount_amount
+        int shipping_fee
+        int total_amount
+        string currency
+        string recipient_name
+        string phone
+        string address_text
+        string city
+        string postal_code
+        string payment_method
+        string notes
+        datetime placed_at
+    }
+    ORDER_ITEMS {
+        int id PK
+        int order_id FK
+        int variant_id FK
+        string product_name
+        string size
+        string color
+        string sku
+        int unit_price
+        int quantity
+        int line_total
+    }
+    PAYMENTS {
+        int id PK
+        int order_id FK
+        string method
+        int amount
+        string status
+        datetime paid_at
+        int confirmed_by FK
+    }

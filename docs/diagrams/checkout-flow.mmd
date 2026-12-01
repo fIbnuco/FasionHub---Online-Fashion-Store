@@ -1,0 +1,28 @@
+flowchart TD
+    A["Pelanggan pilih produk"] --> B["GET /api/products/:slug"]
+    B --> C["Pilih varian & quantity"]
+    C --> D{"Stok tersedia?"}
+    D -- Tidak --> E["Tombol add disabled"]
+    D -- Ya --> F["Zustand localStorage cart"]
+    F --> G{"Sudah login?"}
+    G -- Tidak --> H["Redirect /login"]
+    G -- Ya --> I["POST /api/cart/sync"]
+    H --> I
+    I --> J["Halaman cart + checkout"]
+    J --> K["POST /api/orders"]
+    K --> L["Backend buka transaksi DB"]
+    L --> M{"Harga, stok, alamat valid?"}
+    M -- Tidak --> N["409 INSUFFICIENT_STOCK / PRODUCT_UNAVAILABLE"]
+    N --> O["Toast error + update keranjang"]
+    M -- Ya --> P["Lock varian: SELECT FOR UPDATE"]
+    P --> Q["Snapshot order_items + hitung ulang total"]
+    Q --> R["UPDATE stock + INSERT order + payment pending"]
+    R --> S["201 order_number, status pending_payment"]
+    S --> T["React kosongkan cart + halaman konfirmasi"]
+    T --> U{"Webhook payment.succeeded?"}
+    U -- Tidak --> V["Status tetap Menunggu Pembayaran"]
+    U -- Ya --> W["POST /api/payments/webhook + X-Payment-Signature"]
+    W --> X{"HMAC valid & amount/order cocok?"}
+    X -- Tidak --> Y["401 INVALID_SIGNATURE / 409 PAYMENT_WEBHOOK_MISMATCH"]
+    X -- Ya --> Z["payment paid + order paid"]
+    Z --> AA["Admin: processing -> shipped -> completed"]

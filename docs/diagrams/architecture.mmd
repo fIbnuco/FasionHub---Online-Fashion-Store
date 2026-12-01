@@ -1,0 +1,18 @@
+flowchart LR
+    User["Pelanggan / Admin"] --> Browser["Browser: React SPA"]
+    Browser --> Router["React Router + ProtectedRoute"]
+    Router --> Query["TanStack Query + Zustand"]
+    Query --> Client["API Client (fetch + CSRF)"]
+    Client -->|"JSON /api/*"| Api["Flask REST API"]
+    Api --> Guard["Session + CSRF + Role Guard"]
+    Guard --> Service["Services / Business Logic"]
+    Service --> Orm["SQLAlchemy ORM"]
+    Orm --> Db[("PostgreSQL")]
+    Service --> Migrations["Alembic Migrations"]
+    Api --> Response["JSON Response"]
+    Response --> Query
+
+    Browser --> Static["Vite static build"]
+    Static --> Nginx["Nginx / CDN"]
+    Nginx --> Browser
+    Nginx -->|"/api proxy"| Api

@@ -1,0 +1,47 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# Database lokal
+*.sqlite
+*.sqlite3
+backend/instance/
+
+# Node / frontend
+node_modules/
+dist/
+*.tsbuildinfo
+coverage/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+
+# Python testing
+.coverage
+htmlcov/
+.tox/
+
+# Frontend cache
+.vite/
+.eslintcache
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak

@@ -1,0 +1,35 @@
+<mxfile host="app.diagrams.net" modified="2026-11-26T00:00:00.000Z" agent="FashionHub" version="24.7.17">
+  <diagram id="checkout-flow" name="Alur Checkout">
+    <mxGraphModel dx="1400" dy="1200" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1800" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c1" value="Pilih produk + varian" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F4;strokeColor=#1C1917;" vertex="1" parent="1"><mxGeometry x="80" y="60" width="200" height="60" as="geometry" /></mxCell>
+        <mxCell id="c2" value="Zustand cart localStorage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F9EDEF;strokeColor=#9F3547;" vertex="1" parent="1"><mxGeometry x="80" y="170" width="200" height="60" as="geometry" /></mxCell>
+        <mxCell id="c3" value="Login required?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;" vertex="1" parent="1"><mxGeometry x="60" y="270" width="240" height="110" as="geometry" /></mxCell>
+        <mxCell id="c4" value="Redirect /login" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;" vertex="1" parent="1"><mxGeometry x="360" y="295" width="170" height="60" as="geometry" /></mxCell>
+        <mxCell id="c5" value="POST /api/cart/sync" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="80" y="430" width="200" height="60" as="geometry" /></mxCell>
+        <mxCell id="c6" value="POST /api/orders" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="80" y="540" width="200" height="60" as="geometry" /></mxCell>
+        <mxCell id="c7" value="Harga + stok + alamat valid?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#B45309;" vertex="1" parent="1"><mxGeometry x="40" y="650" width="280" height="120" as="geometry" /></mxCell>
+        <mxCell id="c8" value="409 INSUFFICIENT_STOCK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#B91C1C;" vertex="1" parent="1"><mxGeometry x="400" y="675" width="220" height="60" as="geometry" /></mxCell>
+        <mxCell id="c9" value="Transaksi DB: lock varian" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="80" y="820" width="220" height="60" as="geometry" /></mxCell>
+        <mxCell id="c10" value="Snapshot order_items + total" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="80" y="930" width="220" height="60" as="geometry" /></mxCell>
+        <mxCell id="c11" value="Order pending_payment + payment pending" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="60" y="1040" width="260" height="70" as="geometry" /></mxCell>
+        <mxCell id="c12" value="Webhook HMAC valid: payment paid" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F5F3;strokeColor=#0F766E;" vertex="1" parent="1"><mxGeometry x="60" y="1160" width="260" height="70" as="geometry" /></mxCell>
+        <mxCell id="c13" value="processing - shipped - completed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4338CA;" vertex="1" parent="1"><mxGeometry x="60" y="1280" width="260" height="70" as="geometry" /></mxCell>
+        <mxCell id="ce1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c1" target="c2"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c2" target="c3"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce3" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c3" target="c4"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce4" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c3" target="c5"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c5" target="c6"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c6" target="c7"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce7" value="Tidak" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c7" target="c8"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce8" value="Ya" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c7" target="c9"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c9" target="c10"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c10" target="c11"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce11" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c11" target="c12"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="ce12" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;" edge="1" parent="1" source="c12" target="c13"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

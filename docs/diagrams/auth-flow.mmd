@@ -1,0 +1,24 @@
+flowchart TD
+    A["Pengguna klik Login / Register"] --> B["React: form email & password"]
+    B --> C{"Validasi frontend?"}
+    C -- Tidak --> D["Inline error"] --> B
+    C -- Ya --> E["Flask: Pydantic validasi"]
+    E --> F{"Payload valid?"}
+    F -- Tidak --> G["422 VALIDATION_ERROR"] --> D
+    F -- Ya --> H{"Register?"}
+    H -- Ya --> I["Cek email unik"] --> J{"Email tersedia?"}
+    J -- Tidak --> K["409 EMAIL_EXISTS"] --> D
+    J -- Ya --> L["generate_password_hash + INSERT users"]
+    H -- Tidak --> M["Cari user + verify_password"]
+    M --> N{"Kredensial & is_active OK?"}
+    N -- Tidak --> O["401 INVALID_CREDENTIALS / 403 ACCOUNT_INACTIVE"] --> D
+    N -- Ya --> P["session user_id + role, permanent cookie"]
+    L --> P
+    P --> Q["GET /api/auth/csrf + cookie fh_csrf"]
+    Q --> R["React invalidate /api/auth/me"]
+    R --> S{"Role?"}
+    S -- customer --> T["Akses katalog, cart, orders, account"]
+    S -- admin --> U["Akses /admin"]
+    T --> V{"Coba /admin?"}
+    V -- Ya --> W["403 FORBIDDEN -> halaman /403"]
+    U --> X["@admin_required pada setiap endpoint admin"]
